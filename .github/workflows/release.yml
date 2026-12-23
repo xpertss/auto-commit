@@ -38,12 +38,17 @@ jobs:
         run: |-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Setup Node
+        id: setup_node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
       - name: Install dependencies
         id: install_dependencies
         run: npm ci
       - name: release
         id: release
-        run: npx projen@0.103.25 release
+        run: npx projen@0.105.45 release
       - name: Check if version has already been tagged
         id: check_tag_exists
         run: |-
@@ -79,9 +84,9 @@ jobs:
       contents: write
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: lts/*
+          node-version: "26"
           package-manager-cache: false
       - name: Download build artifacts
         id: download_build_artifacts
